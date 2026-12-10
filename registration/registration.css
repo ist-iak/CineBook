@@ -28,13 +28,19 @@ body {
 }
 
 .brand {
+<<<<<<< HEAD
+=======
   align-items: center;
   gap: 10px;
+>>>>>>> origin/main
   font-size: 24px;
   font-weight: bold;
 }
 
+<<<<<<< HEAD
+=======
 
+>>>>>>> origin/main
 .brand span span {
   color: #ed293d;
 }
@@ -44,7 +50,12 @@ body {
   padding-bottom: 25px;
 }
 
+<<<<<<< HEAD
+.eyebrow,
+.form-kicker {
+=======
 .eyebrow,.form-kicker {
+>>>>>>> origin/main
   color: #ed293d;
   font-size: 12px;
   font-weight: bold;
@@ -176,8 +187,20 @@ textarea:focus {
   border-color: red !important;
 }
 
+<<<<<<< HEAD
+.form-group .success {
+    display: block;
+    width: 100%;
+    color: #15803d !important;
+    text-align: center !important;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+    padding: 0;
+=======
 .successBorder {
   border-color: green !important;
+>>>>>>> origin/main
 }
 
 button {
