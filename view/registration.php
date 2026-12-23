@@ -40,16 +40,18 @@ unset($_SESSION["errors"], $_SESSION["success"]);
             <form method="POST" action="../controller/registerController.php" novalidate>
                 <div class="form-group">
                     <label for="name">Full name</label>
-                    <input type="text" id="name" name="name" placeholder="Your full name"
-                        class="<?php echo isset($errors["name"]) ? 'errorBorder' : ''; ?>">
-                    <span class="error"><?php echo htmlspecialchars($errors["name"] ?? ""); ?></span>
+                   <input type="text" id="name" name="name" placeholder="Your full name"
+    onkeyup="checkField('name', this.value, 'nameMsg')"
+    class="<?php echo isset($errors["name"]) ? 'errorBorder' : ''; ?>">
+<span class="error" id="nameMsg"><?php echo htmlspecialchars($errors["name"] ?? ""); ?></span>
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email address</label>
                     <input type="text" id="email" name="email" placeholder="you@example.com"
-                        class="<?php echo isset($errors["email"]) ? 'errorBorder' : ''; ?>">
-                    <span class="error"><?php echo htmlspecialchars($errors["email"] ?? ""); ?></span>
+    onkeyup="checkField('email', this.value, 'emailMsg')"
+    class="<?php echo isset($errors["email"]) ? 'errorBorder' : ''; ?>">
+<span class="error" id="emailMsg"><?php echo htmlspecialchars($errors["email"] ?? ""); ?></span>
                 </div>
 
                 <div class="form-group">
@@ -87,5 +89,6 @@ unset($_SESSION["errors"], $_SESSION["success"]);
         </div>
     </section>
 </main>
+<script src="../assets/js/registration.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <?php
-require_once "db.php";
+require_once __DIR__ . "/db.php";
 
 function nameExists($name)
 {
@@ -36,5 +36,51 @@ function addUser($name, $email, $password, $gender)
     mysqli_stmt_close($stmt);
     mysqli_close($conn);
     return $ok;
+}
+
+function checkLogin($email, $password)
+{
+    $conn = connectDB();
+    $stmt = mysqli_prepare($conn, "SELECT id, full_name, password_hash, role FROM users WHERE email = ?");
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $row = mysqli_fetch_assoc($result);
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+
+    if ($row && $row["password_hash"] === $password) {
+        return $row;
+    }
+    return null;
+}
+
+function getUsersByRole($role)
+{
+    $conn = connectDB();
+    $stmt = mysqli_prepare($conn, "SELECT id, full_name, email, gender, created_at FROM users WHERE role = ? ORDER BY id DESC");
+    mysqli_stmt_bind_param($stmt, "s", $role);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $users = [];
+    while ($row = mysqli_fetch_assoc($result)) {
+        $users[] = $row;
+    }
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+    return $users;
+}
+
+function countUsersByRole($role)
+{
+    $conn = connectDB();
+    $stmt = mysqli_prepare($conn, "SELECT COUNT(*) AS total FROM users WHERE role = ?");
+    mysqli_stmt_bind_param($stmt, "s", $role);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+    $row = mysqli_fetch_assoc($result);
+    mysqli_stmt_close($stmt);
+    mysqli_close($conn);
+    return (int)$row["total"];
 }
 ?>

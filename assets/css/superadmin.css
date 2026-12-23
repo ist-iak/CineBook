@@ -535,3 +535,7 @@ tbody tr:last-child td {
     background-repeat: no-repeat;
     min-height: 100vh;
 }
+.nav-form{display:contents}
+.inline-form{display:inline}
+a.back-btn{display:inline-block;text-decoration:none}
+.logout-link{display:inline-block;margin-top:10px;color:#e8283c;text-decoration:none;font-weight:bold;font-size:14px}
